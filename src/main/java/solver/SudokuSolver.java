@@ -183,6 +183,26 @@ public class SudokuSolver {
 				GameMode.PLAYING);
 	}
 
+	public SolutionStep solve( Sudoku2 sudoku) {
+		if (sudoku != null) {
+			setSudoku(sudoku);
+		}
+		StepConfig[] stepConfigs = Options.getInstance().solverSteps;
+		int anzCells = sudoku.getUnsolvedCellsAnz();
+		if ((81 - anzCells) < 10) {
+			return null;
+		}
+		SolutionStep step = null;
+		for (int i = 0; i < anzSteps.length; i++) {
+			anzSteps[i] = 0;
+		}
+		int maxCounter = 100;
+		do {
+			step = getHint(false, stepConfigs, true);
+		} while (step == null && maxCounter-- > 0);
+		return step;
+	}
+
 	/**
 	 * The real solver method. Can reject a possible solution if the
 	 * {@link DifficultyLevel} doesnt match or if the score of the sudoku is too

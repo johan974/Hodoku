@@ -385,6 +385,7 @@ public class FishSolver extends AbstractSolver {
 	protected SolutionStep getStep(SolutionType type) {
 		SolutionStep result = null;
 		sudoku = finder.getSudoku();
+
 		int size = 2;
 		switch (type) {
 		case LEVIATHAN:

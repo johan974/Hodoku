@@ -78,13 +78,40 @@ public class SimpleSolver extends AbstractSolver {
 	 */
 	protected SimpleSolver(SudokuStepFinder finder) {
 		super(finder);
-		steps = new ArrayList<SolutionStep>();
+		steps = new ArrayList<>();
 	}
 
 	@Override
 	protected SolutionStep getStep(SolutionType type) {
 		SolutionStep result = null;
 		sudoku = finder.getSudoku();
+
+		if( type == null) {
+			List<SolutionType> simpleTypes = List.of(
+					SolutionType.FULL_HOUSE,
+					SolutionType.HIDDEN_SINGLE,
+					SolutionType.HIDDEN_PAIR,
+					SolutionType.HIDDEN_TRIPLE,
+					SolutionType.HIDDEN_QUADRUPLE,
+					SolutionType.NAKED_SINGLE,
+					SolutionType.NAKED_PAIR,
+					SolutionType.LOCKED_PAIR,
+					SolutionType.LOCKED_TRIPLE,
+					SolutionType.NAKED_TRIPLE,
+					SolutionType.NAKED_QUADRUPLE,
+					SolutionType.LOCKED_CANDIDATES,
+					SolutionType.LOCKED_CANDIDATES_1,
+					SolutionType.LOCKED_CANDIDATES_2);
+			for( SolutionType solutionType: simpleTypes) {
+				sudoku.resetSudoku();
+				result = getStep(solutionType);
+				if( result != null ) {
+					return result;
+				}
+			}
+			return null;
+		}
+
 		switch (type) {
 		case FULL_HOUSE:
 			result = findFullHouse(false);
